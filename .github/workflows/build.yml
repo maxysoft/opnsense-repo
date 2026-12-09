@@ -25,7 +25,7 @@ env:
   PLUGIN_DIR: net-mgmt/devicemonitor
   PLUGIN_PKGNAME: os-devicemonitor
   # OPNsense plugin build framework (Mk/, Templates/, Scripts/, Keywords/), pinned
-  OPNSENSE_PLUGINS_REF: "26.7.3"
+  OPNSENSE_PLUGINS_REF: "26.7.11"
 
 jobs:
   # One package per OPNsense series, built on the FreeBSD release that
@@ -38,8 +38,10 @@ jobs:
         include:
           - plugin_abi: "26.7"
             freebsd: "15.0"
+            php: php85
           - plugin_abi: "26.1"
             freebsd: "14.3"
+            php: php83
     outputs:
       version: ${{ steps.ver.outputs.version }}
       pkgversion: ${{ steps.ver.outputs.pkgversion }}
@@ -190,7 +192,7 @@ jobs:
           copyback: true
           envs: "PLUGIN_DIR PLUGIN_ABI PLUGIN_HASH PLUGIN_VERSION PLUGIN_PKGVERSION PLUGIN_PKGNAME GITHUB_REPOSITORY"
           prepare: |
-            pkg install -y gettext-tools python3 libxml2 php84
+            pkg install -y gettext-tools python3 libxml2 ${{ matrix.php }}
           run: |
             set -eu
             WS=$(pwd)

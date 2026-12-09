@@ -37,7 +37,7 @@ jobs:
       matrix:
         include:
           - plugin_abi: "26.7"
-            freebsd: "15.0"
+            freebsd: "15.1"
             php: php85
           - plugin_abi: "26.1"
             freebsd: "14.3"
